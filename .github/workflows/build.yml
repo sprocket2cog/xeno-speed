@@ -1,0 +1,18 @@
+name: Build Xeno Speed
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: curl -fsSL https://github.com/sprocket2cog/xeno-speed/releases/download/files/xs_build.sh | bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xeno-speed-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
